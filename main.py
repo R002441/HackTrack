@@ -35,11 +35,11 @@ def read_event_info():
     if not os.path.exists(EVENT_INFO_FILENAME):
         return []
     with open(EVENT_INFO_FILENAME, "r") as file:
-        return json.load(file)
+        return json.load(file) # read json file
     
 def write_event_info(info):
     with open(EVENT_INFO_FILENAME, "w") as file:
-        json.dump(info, file, indent=2)
+        json.dump(info, file, indent=2) # write back into json
 
 # Subroutines / routines
 def print_ascii_logo(page_name):
@@ -99,7 +99,7 @@ def change_organiser_names(new_names=""):
 # ----- Menus -----
 
 def main_menu():
-    global menu_error_header
+    global menu_error_header # let it use a global var
 
     menu_header("Main menu") # ooh fancy
     
@@ -124,7 +124,7 @@ def event_setup_menu():
     menu_header("Event setup")
 
     if does_event_info_file_exist():
-        event_info = read_event_info()
+        event_info = read_event_info() # get event info from json file
 
         print(f"Event name: {event_info.get('event_name', 'Not set')}")
         print(f"Event location: {event_info.get('event_location', 'Not set')}")
@@ -141,15 +141,15 @@ def event_setup_menu():
         if selected_menu_option == "1":
             change_event_name()
             menu_error_header = "Changed event name!"
-            event_setup_menu()
+            event_setup_menu() # restart menu after change
         elif selected_menu_option == "2":
             change_event_location()
             menu_error_header = "Changed event location!"
-            event_setup_menu()
+            event_setup_menu() # restart menu after change
         elif selected_menu_option == "3":
             change_organiser_names()
             menu_error_header = "Changed organiser name(s)!"
-            event_setup_menu()
+            event_setup_menu() # restart menu after change
         elif selected_menu_option == "4":
             main_menu()
         else:
@@ -158,5 +158,5 @@ def event_setup_menu():
 
 
 if __name__ == "__main__":
-    initialise_data_files()
+    initialise_data_files() # if json files are missing, create them
     main_menu()
