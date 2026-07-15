@@ -65,6 +65,37 @@ def menu_header(page_name):
         print(f"{menu_error_header}\n")
         menu_error_header = ""
 
+def change_event_name(new_name=""):
+    event_info = read_event_info()
+    if new_name != "":
+        event_info['event_name'] = new_name
+        write_event_info(event_info)
+    else:
+        new_event_name = input("Enter a new event name.\n> ")
+        event_info['event_name'] = new_event_name
+        write_event_info(event_info)
+
+def change_event_location(new_location=""):
+    event_info = read_event_info()
+    if new_location != "":
+        event_info['event_location'] = new_location
+        write_event_info(event_info)
+    else:
+        new_event_location = input("Enter a new event location.\n> ")
+        event_info['event_location'] = new_event_location
+        write_event_info(event_info)
+
+def change_organiser_names(new_names=""):
+    event_info = read_event_info()
+    if new_names != "":
+        event_info['organiser_names'] = new_names
+        write_event_info(event_info)
+    else:
+        new_organiser_names = input("Enter the organiser name(s).\n> ")
+        event_info['organiser_names'] = new_organiser_names
+        write_event_info(event_info)
+
+
 # ----- Menus -----
 
 def main_menu():
@@ -95,8 +126,6 @@ def event_setup_menu():
     if does_event_info_file_exist():
         event_info = read_event_info()
 
-        print("Event info file exists!")
-        print("") # blank line for spacing
         print(f"Event name: {event_info.get('event_name', 'Not set')}")
         print(f"Event location: {event_info.get('event_location', 'Not set')}")
         print(f"Organiser name(s): {event_info.get('organiser_names', 'Not set')}")
@@ -110,18 +139,18 @@ def event_setup_menu():
         selected_menu_option = input("\nSelect an option.\n> ")
         # go to selected option
         if selected_menu_option == "1":
-            new_event_name = input("Enter a new event name.\n> ")
-            event_info['event_name'] = new_event_name
-            write_event_info(event_info)
-        if selected_menu_option == "2":
-            new_event_location = input("Enter a new event location.\n> ")
-            event_info['event_location'] = new_event_location
-            write_event_info(event_info)
-        if selected_menu_option == "3":
-            new_organiser_names = input("Enter the organiser name(s).\n> ")
-            event_info['organiser_names'] = new_organiser_names
-            write_event_info(event_info)
-        if selected_menu_option == "4":
+            change_event_name()
+            menu_error_header = "Changed event name!"
+            event_setup_menu()
+        elif selected_menu_option == "2":
+            change_event_location()
+            menu_error_header = "Changed event location!"
+            event_setup_menu()
+        elif selected_menu_option == "3":
+            change_organiser_names()
+            menu_error_header = "Changed organiser name(s)!"
+            event_setup_menu()
+        elif selected_menu_option == "4":
             main_menu()
         else:
             menu_error_header = "Invalid option!"
