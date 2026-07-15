@@ -12,6 +12,19 @@ menu_error_header = ""
 event_name = ""
 
 # Database stuff
+def initialise_data_files():
+    os.makedirs("data", exist_ok=True)
+
+    if not os.path.exists(EVENT_INFO_FILENAME):
+        default_event_info = {
+            "event_name": "",
+            "event_location": "",
+            "organiser_names": ""
+        }
+
+        with open(EVENT_INFO_FILENAME, "w", encoding="utf-8") as file:
+            json.dump(default_event_info, file, indent=4)
+
 def does_event_info_file_exist():
     if os.path.exists(EVENT_INFO_FILENAME):
         return True
@@ -84,9 +97,9 @@ def event_setup_menu():
 
         print("Event info file exists!")
         print("") # blank line for spacing
-        print(f"Event name: {event_info["event_name"]}")
-        print(f"Event location: {event_info["event_location"]}")
-        print(f"Organiser name(s): {event_info["organiser_names"]}")
+        print(f"Event name: {event_info.get('event_name', 'Not set')}")
+        print(f"Event location: {event_info.get('event_location', 'Not set')}")
+        print(f"Organiser name(s): {event_info.get('organiser_names', 'Not set')}")
         print("") # blank line for spacing
 
         print("1) Set event name")
@@ -98,6 +111,16 @@ def event_setup_menu():
         # go to selected option
         if selected_menu_option == "1":
             new_event_name = input("Enter a new event name.\n> ")
+            event_info['event_name'] = new_event_name
+            write_event_info(event_info)
+        if selected_menu_option == "2":
+            new_event_location = input("Enter a new event location.\n> ")
+            event_info['event_location'] = new_event_location
+            write_event_info(event_info)
+        if selected_menu_option == "3":
+            new_organiser_names = input("Enter the organiser name(s).\n> ")
+            event_info['organiser_names'] = new_organiser_names
+            write_event_info(event_info)
         if selected_menu_option == "4":
             main_menu()
         else:
@@ -106,4 +129,5 @@ def event_setup_menu():
 
 
 if __name__ == "__main__":
+    initialise_data_files()
     main_menu()
